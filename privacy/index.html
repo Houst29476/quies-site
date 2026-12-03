@@ -107,7 +107,7 @@
     <header>
       <div class="brand">Quies.</div>
       <h1>Privacy</h1>
-      <div class="updated">Last updated 2026-12-01</div>
+      <div class="updated">Last updated 2026-12-03</div>
     </header>
 
     <section>
@@ -149,10 +149,14 @@
       <h3>Anonymous diagnostics (opt-in, off by default)</h3>
       <p>In Settings → Privacy, you can choose to enable anonymous diagnostics. When enabled, Quies sends a small fixed set of event names — for example "an entry was created" or "a grounding minute completed" — with a randomly generated device identifier that cannot be linked back to you. The diagnostic events never contain content. The full list is allow-listed in the app's source code. This setting is off by default and can be turned off at any time.</p>
 
+      <h3>Paywall settings</h3>
+      <p>When Quies starts, it asks our server for one setting: how many times the Pro screen may appear in a session. The request carries no identifier and nothing you wrote; like any web request, it reaches the server with your network address. If the request fails, Quies uses its built-in setting.</p>
+
       <h3>Purchases (RevenueCat)</h3>
       <p>If you purchase Quies Pro, the purchase is processed by Apple (App Store) or Google (Play) and verified through RevenueCat. RevenueCat may collect anonymous purchase metadata as described in <a href="https://www.revenuecat.com/privacy" rel="noopener">their privacy policy</a>. We use RevenueCat to unlock Pro features on your device; no personal information about you is sent to RevenueCat by us.</p>
 
-      <h3>Cloud Intelligence (Pro, opt-in, off by default)</h3>
+      <h3>Cloud Intelligence (Pro, opt-in): not available right now</h3>
+      <p>Since Quies 1.1.9, Cloud Intelligence is switched off: Settings shows it as not available right now, there is no switch to turn it on, and no entry text leaves your device for a reflection. Every reflection is made on your device. In earlier versions, a Pro subscriber who had opted in still has the switch; those requests currently fail and the app falls back to an on-device reflection. When Cloud Intelligence is available, it works as follows.</p>
       <p>If you are a Pro subscriber and you explicitly opt into Cloud Intelligence in Settings — and confirm a one-time in-app dialog — Quies will send the text of an entry you choose to reflect on to our proxy at <code>quies-api.vercel.app</code>. Each request is HMAC-SHA256 signed with a key derived from your device's vault, so a request that didn't originate from your install is rejected. The proxy holds the upstream API credentials and forwards the entry to Anthropic under <a href="https://docs.anthropic.com/en/docs/anthropic-services-policy" rel="noopener">Anthropic's zero-retention API policy</a>. Anthropic does not store the prompt or the response. Our proxy logs status code + timestamp only; never body content. The reflection text returns; nothing about it is stored on our servers.</p>
       <p>The Cloud Intelligence toggle takes effect instantly. The next reflection will use Apple Intelligence (if available) or the templated provider on-device. <strong>Crisis-flagged entries are never sent to cloud regardless of this setting</strong> — they always route to the on-device templated provider.</p>
     </section>
